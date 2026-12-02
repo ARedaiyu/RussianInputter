@@ -1,0 +1,23 @@
+{
+  "languageName": "Français (France)",
+  "windowTitle": "Saisie du russe",
+  "helpText": "• Maintenez Maj pour saisir des majuscules.\n• Caps Lock active la saisie fixe en majuscules.\n• Une simple pression sur Maj bascule entre l'anglais et le russe.",
+  "languages": {
+    "en-US": "Anglais (États-Unis)",
+    "zh-CN": "Chinois (Chine)",
+    "ru-RU": "Russe (Russie)",
+    "ja-JP": "Japonais (Japon)",
+    "ko-KR": "Coréen (Corée du Sud)",
+    "fr-FR": "Français (France)",
+    "de-DE": "Allemand (Allemagne)",
+    "es-ES": "Espagnol (Espagne)",
+    "it-IT": "Italien (Italie)",
+    "pt-BR": "Portugais (Brésil)",
+    "ar-SA": "Arabe (Arabie saoudite)",
+    "hi-IN": "Hindi (Inde)",
+    "th-TH": "Thaï (Thaïlande)",
+    "vi-VN": "Vietnamien (Viêt Nam)",
+    "tr-TR": "Turc (Turquie)",
+    "pl-PL": "Polonais (Pologne)"
+  }
+}

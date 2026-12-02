@@ -1,0 +1,23 @@
+{
+  "languageName": "Tiếng Việt (Việt Nam)",
+  "windowTitle": "Nhập tiếng Nga",
+  "helpText": "• Giữ Shift để nhập chữ hoa.\n• Khi bật CapsLock sẽ nhập chữ hoa cố định.\n• Nhấn Shift một lần để chuyển giữa tiếng Anh / tiếng Nga.",
+  "languages": {
+    "en-US": "Tiếng Anh (Hoa Kỳ)",
+    "zh-CN": "Tiếng Trung (Trung Quốc)",
+    "ru-RU": "Tiếng Nga (Nga)",
+    "ja-JP": "Tiếng Nhật (Nhật Bản)",
+    "ko-KR": "Tiếng Hàn (Hàn Quốc)",
+    "fr-FR": "Tiếng Pháp (Pháp)",
+    "de-DE": "Tiếng Đức (Đức)",
+    "es-ES": "Tiếng Tây Ban Nha (Tây Ban Nha)",
+    "it-IT": "Tiếng Ý (Ý)",
+    "pt-BR": "Tiếng Bồ Đào Nha (Bồ Đào Nha)",
+    "ar-SA": "Tiếng Ả Rập (Ả Rập Xê Út)",
+    "hi-IN": "Tiếng Hindi (Ấn Độ)",
+    "th-TH": "Tiếng Thái (Thái Lan)",
+    "vi-VN": "Tiếng Việt (Việt Nam)",
+    "tr-TR": "Tiếng Thổ Nhĩ Kỳ (Thổ Nhĩ Kỳ)",
+    "pl-PL": "Tiếng Ba Lan (Ba Lan)"
+  }
+}

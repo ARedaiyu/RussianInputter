@@ -1,0 +1,23 @@
+{
+  "languageName": "Polski (Polska)",
+  "windowTitle": "Wprowadzanie rosyjskiego",
+  "helpText": "• Przytrzymaj Shift, aby wpisać wielkie litery.\n• Gdy włączony jest CapsLock, wielkie litery są wpisywane na stałe.\n• Pojedyncze naciśnięcie Shift przełącza angielski / rosyjski.",
+  "languages": {
+    "en-US": "Angielski (Stany Zjednoczone)",
+    "zh-CN": "Chiński (Chiny)",
+    "ru-RU": "Rosyjski (Rosja)",
+    "ja-JP": "Japoński (Japonia)",
+    "ko-KR": "Koreański (Korea Południowa)",
+    "fr-FR": "Francuski (Francja)",
+    "de-DE": "Niemiecki (Niemcy)",
+    "es-ES": "Hiszpański (Hiszpania)",
+    "it-IT": "Włoski (Włochy)",
+    "pt-BR": "Portugalski (Brazylia)",
+    "ar-SA": "Arabski (Arabia Saudyjska)",
+    "hi-IN": "Hindi (Indie)",
+    "th-TH": "Tajski (Tajlandia)",
+    "vi-VN": "Wietnamski (Wietnam)",
+    "tr-TR": "Turecki (Turcja)",
+    "pl-PL": "Polski (Polska)"
+  }
+}

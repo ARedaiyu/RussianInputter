@@ -1,0 +1,23 @@
+{
+  "languageName": "Italiano (Italia)",
+  "windowTitle": "Inserimento russo",
+  "helpText": "• Tieni premuto Shift per inserire lettere maiuscole.\n• Con Blocco Maiuscole attivo si inseriscono maiuscole in modo fisso.\n• Una sola pressione di Shift passa dall'inglese al russo.",
+  "languages": {
+    "en-US": "Inglese (Stati Uniti)",
+    "zh-CN": "Cinese (Cina)",
+    "ru-RU": "Russo (Russia)",
+    "ja-JP": "Giapponese (Giappone)",
+    "ko-KR": "Coreano (Corea del Sud)",
+    "fr-FR": "Francese (Francia)",
+    "de-DE": "Tedesco (Germania)",
+    "es-ES": "Spagnolo (Spagna)",
+    "it-IT": "Italiano (Italia)",
+    "pt-BR": "Portoghese (Brasile)",
+    "ar-SA": "Arabo (Arabia Saudita)",
+    "hi-IN": "Hindi (India)",
+    "th-TH": "Tailandese (Thailandia)",
+    "vi-VN": "Vietnamita (Vietnam)",
+    "tr-TR": "Turco (Turchia)",
+    "pl-PL": "Polacco (Polonia)"
+  }
+}

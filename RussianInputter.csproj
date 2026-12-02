@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UseWPF>true</UseWPF>
+        <Version>1.0.0</Version>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    </ItemGroup>
+    <ItemGroup>
+        <!--  语言包 JSON：作为 WPF 资源打包进程序集，运行时通过 pack URI 读取  -->
+        <Resource Include="Resources\Languages\*.json" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,23 @@
+{
+  "languageName": "Español (España)",
+  "windowTitle": "Entrada de ruso",
+  "helpText": "• Mantenga Shift para escribir en mayúsculas.\n• Con Bloq Mayús activado se escriben mayúsculas de forma fija.\n• Una sola pulsación de Shift cambia entre inglés y ruso.",
+  "languages": {
+    "en-US": "Inglés (Estados Unidos)",
+    "zh-CN": "Chino (China)",
+    "ru-RU": "Ruso (Rusia)",
+    "ja-JP": "Japonés (Japón)",
+    "ko-KR": "Coreano (Corea del Sur)",
+    "fr-FR": "Francés (Francia)",
+    "de-DE": "Alemán (Alemania)",
+    "es-ES": "Español (España)",
+    "it-IT": "Italiano (Italia)",
+    "pt-BR": "Portugués (Brasil)",
+    "ar-SA": "Árabe (Arabia Saudita)",
+    "hi-IN": "Hindi (India)",
+    "th-TH": "Tailandés (Tailandia)",
+    "vi-VN": "Vietnamita (Vietnam)",
+    "tr-TR": "Turco (Turquía)",
+    "pl-PL": "Polaco (Polonia)"
+  }
+}

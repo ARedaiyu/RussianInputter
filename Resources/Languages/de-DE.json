@@ -1,0 +1,23 @@
+{
+  "languageName": "Deutsch (Deutschland)",
+  "windowTitle": "Russisch-Eingabe",
+  "helpText": "• Halten Sie die Umschalttaste gedrückt, um Großbuchstaben einzugeben.\n• Bei aktivierter Feststelltaste werden Großbuchstaben fest eingegeben.\n• Ein einzelner Druck auf Umschalt wechselt zwischen Englisch und Russisch.",
+  "languages": {
+    "en-US": "Englisch (USA)",
+    "zh-CN": "Chinesisch (China)",
+    "ru-RU": "Russisch (Russland)",
+    "ja-JP": "Japanisch (Japan)",
+    "ko-KR": "Koreanisch (Südkorea)",
+    "fr-FR": "Französisch (Frankreich)",
+    "de-DE": "Deutsch (Deutschland)",
+    "es-ES": "Spanisch (Spanien)",
+    "it-IT": "Italienisch (Italien)",
+    "pt-BR": "Portugiesisch (Brasilien)",
+    "ar-SA": "Arabisch (Saudi-Arabien)",
+    "hi-IN": "Hindi (Indien)",
+    "th-TH": "Thailändisch (Thailand)",
+    "vi-VN": "Vietnamesisch (Vietnam)",
+    "tr-TR": "Türkisch (Türkei)",
+    "pl-PL": "Polnisch (Polen)"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "languageName": "English (United States)",
+  "windowTitle": "Russian Inputter",
+  "helpText": "• Hold Shift to type uppercase letters.\n• CapsLock keeps letters uppercase while active.\n• Press Shift alone once to switch between English and Russian.",
+  "languages": {
+    "en-US": "English (United States)",
+    "zh-CN": "Chinese (China)",
+    "ru-RU": "Russian (Russia)",
+    "ja-JP": "Japanese (Japan)",
+    "ko-KR": "Korean (South Korea)",
+    "fr-FR": "French (France)",
+    "de-DE": "German (Germany)",
+    "es-ES": "Spanish (Spain)",
+    "it-IT": "Italian (Italy)",
+    "pt-BR": "Portuguese (Brazil)",
+    "ar-SA": "Arabic (Saudi Arabia)",
+    "hi-IN": "Hindi (India)",
+    "th-TH": "Thai (Thailand)",
+    "vi-VN": "Vietnamese (Vietnam)",
+    "tr-TR": "Turkish (Türkiye)",
+    "pl-PL": "Polish (Poland)"
+  }
+}

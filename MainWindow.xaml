@@ -1,0 +1,860 @@
+﻿<Window
+    x:Class="RussianInputter.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:RussianInputter"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="{Binding WindowTitle}"
+    Width="1080"
+    Height="720"
+    d:DataContext="{d:DesignInstance Type=local:MainWindowViewModel}"
+    Background="#EAF4FF"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <Window.DataContext>
+        <local:MainWindowViewModel />
+    </Window.DataContext>
+
+    <Window.Resources>
+        <!--  现代风格文本框  -->
+        <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Foreground" Value="#123A63" />
+            <Setter Property="CaretBrush" Value="#2F80ED" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border
+                            x:Name="Bd"
+                            Background="White"
+                            BorderBrush="#A9D0F5"
+                            BorderThickness="1.5"
+                            CornerRadius="14">
+                            <ScrollViewer
+                                x:Name="PART_ContentHost"
+                                Margin="16,14"
+                                VerticalAlignment="Stretch" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#2F80ED" />
+                                <Setter TargetName="Bd" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect
+                                            BlurRadius="14"
+                                            Opacity="0.25"
+                                            ShadowDepth="0"
+                                            Color="#2F80ED" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  键盘按键外观  -->
+        <Style x:Key="KeyboardKeyStyle" TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#FFFFFF" />
+                        <GradientStop Offset="1" Color="#E4F1FE" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#8FBEEB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect
+                        BlurRadius="4"
+                        Opacity="0.35"
+                        ShadowDepth="1.5"
+                        Color="#5B9BD5" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  WASD 常用移动键：绿色系常规态（按下色由代码后置统一设置）  -->
+        <Style
+            x:Key="WasdKeyStyle"
+            BasedOn="{StaticResource KeyboardKeyStyle}"
+            TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#E9FBF1" />
+                        <GradientStop Offset="1" Color="#C7F1DC" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#4FB985" />
+        </Style>
+
+        <!--  F / J 定位键：琥珀金色系常规态（按下色由代码后置统一设置）  -->
+        <Style
+            x:Key="HomeKeyStyle"
+            BasedOn="{StaticResource KeyboardKeyStyle}"
+            TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#FFF7E2" />
+                        <GradientStop Offset="1" Color="#FFE6B0" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#E0A93B" />
+        </Style>
+
+        <!--  按键上的文字  -->
+        <Style x:Key="KeyLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#16508C" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+        </Style>
+
+        <!--  右侧操作提示文本  -->
+        <Style x:Key="HelpTextStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#123A63" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+
+        <!--  语言下拉框选项：圆角悬停 / 选中态  -->
+        <Style x:Key="ModernComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#123A63" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="3,2" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border
+                            x:Name="ItemBorder"
+                            Padding="{TemplateBinding Padding}"
+                            Background="Transparent"
+                            CornerRadius="7">
+                            <ContentPresenter
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#E4F1FE" />
+                                <Setter Property="Foreground" Value="#16508C" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#D6E9FC" />
+                                <Setter Property="Foreground" Value="#16508C" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  语言下拉框：现代化圆角样式，与窗口蓝色风格一致  -->
+        <Style x:Key="ModernComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#123A63" />
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#B9D8F5" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ModernComboBoxItemStyle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <!--  收起状态的圆角输入框  -->
+                            <Border
+                                x:Name="MainBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="34" />
+                                    </Grid.ColumnDefinitions>
+                                    <!--  收起状态直接显示选中项的 DisplayName（双语组合名），避免自定义模板下 SelectionBoxItem 显示为类型名  -->
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        Margin="12,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding SelectedItem.DisplayName, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <Path
+                                        Grid.Column="1"
+                                        Width="10"
+                                        Height="6"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Data="M0,0 L5,5 L10,0"
+                                        Fill="Transparent"
+                                        Stroke="#2F80ED"
+                                        StrokeEndLineCap="Round"
+                                        StrokeStartLineCap="Round"
+                                        StrokeThickness="1.8" />
+                                </Grid>
+                            </Border>
+
+                            <!--  透明点击层：负责展开 / 收起下拉  -->
+                            <ToggleButton
+                                x:Name="PART_ToggleButton"
+                                Focusable="False"
+                                IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent" />
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!--  下拉弹出层：圆角白底 + 阴影  -->
+                            <Popup
+                                x:Name="PART_Popup"
+                                AllowsTransparency="True"
+                                Focusable="False"
+                                IsOpen="{TemplateBinding IsDropDownOpen}"
+                                Placement="Bottom"
+                                PopupAnimation="Fade">
+                                <Border
+                                    MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    MaxHeight="280"
+                                    Margin="0,6,0,0"
+                                    Background="White"
+                                    BorderBrush="#B9D8F5"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+                                    <Border.Effect>
+                                        <DropShadowEffect
+                                            BlurRadius="14"
+                                            Opacity="0.28"
+                                            ShadowDepth="3"
+                                            Color="#5B9BD5" />
+                                    </Border.Effect>
+                                    <ScrollViewer Margin="4" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="MainBorder" Property="BorderBrush" Value="#2F80ED" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="MainBorder" Property="BorderBrush" Value="#2F80ED" />
+                                <Setter TargetName="MainBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect
+                                            BlurRadius="12"
+                                            Opacity="0.22"
+                                            ShadowDepth="0"
+                                            Color="#2F80ED" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="MainBorder" Property="BorderBrush" Value="#2F80ED" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <!--  上：完整文本框  -->
+            <RowDefinition Height="*" />
+            <!--  下：键盘布局表示（高度自适应）  -->
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBox
+            x:Name="InputBox"
+            Grid.Row="0"
+            Margin="20,20,20,12"
+            HorizontalContentAlignment="Left"
+            VerticalContentAlignment="Top"
+            AcceptsReturn="True"
+            InputMethod.IsInputMethodEnabled="False"
+            Style="{StaticResource ModernTextBoxStyle}"
+            TextWrapping="Wrap"
+            VerticalScrollBarVisibility="Auto" />
+
+        <!--  底部行：左列为键盘面板（宽度按键盘实际宽度自适应），右列为独立圆角区域，两列之间留间隔  -->
+        <Grid Grid.Row="1" Margin="20,0,20,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  左列：键盘布局面板  -->
+            <Border
+                Grid.Column="0"
+                Padding="18,16"
+                Background="#DCEEFF"
+                BorderBrush="#B9D8F5"
+                BorderThickness="1"
+                CornerRadius="16">
+                <StackPanel
+                    x:Name="KeyboardPanel"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top">
+
+                    <!--  第 1 行：数字行（编码键文本绑定 ViewModel，仅保留 Backspace 静态文字）  -->
+                    <StackPanel
+                        Margin="0,0,0,4"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemTilde}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD1}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD2}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD3}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD4}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD5}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD6}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD7}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD8}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD9}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD0}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemMinus}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemPlus}" />
+                        </Border>
+                        <Border
+                            Width="84"
+                            Height="40"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Backspace" />
+                        </Border>
+                    </StackPanel>
+
+                    <!--  第 2 行：Tab + 编码键（绑定 ViewModel）  -->
+                    <StackPanel
+                        Margin="0,0,0,4"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Border
+                            Width="62"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Tab" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyQ}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource WasdKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyW}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyE}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyR}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyT}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyY}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyU}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyI}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyO}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyP}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemOpenBrackets}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemCloseBrackets}" />
+                        </Border>
+                        <Border
+                            Width="62"
+                            Height="40"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemPipe}" />
+                        </Border>
+                    </StackPanel>
+
+                    <!--  第 3 行：Caps + 编码键（绑定 ViewModel） + Enter  -->
+                    <StackPanel
+                        Margin="0,0,0,4"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Border
+                            Width="73"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Caps" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource WasdKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyA}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource WasdKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyS}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource WasdKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource HomeKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyF}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyG}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyH}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource HomeKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyJ}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyK}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyL}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemSemicolon}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemQuotes}" />
+                        </Border>
+                        <Border
+                            Width="95"
+                            Height="40"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Enter" />
+                        </Border>
+                    </StackPanel>
+
+                    <!--  第 4 行：Shift + 编码键（绑定 ViewModel） + Shift  -->
+                    <StackPanel
+                        Margin="0,0,0,4"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal">
+                        <Border
+                            Width="95"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Shift" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyZ}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyX}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyC}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyV}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyB}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyN}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyM}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemComma}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemPeriod}" />
+                        </Border>
+                        <Border
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemQuestion}" />
+                        </Border>
+                        <Border
+                            Width="117"
+                            Height="40"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Shift" />
+                        </Border>
+                    </StackPanel>
+
+                    <!--  第 5 行：Ctrl Win Alt Space Alt Win Menu Ctrl  -->
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Ctrl" />
+                        </Border>
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Win" />
+                        </Border>
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Alt" />
+                        </Border>
+                        <Border
+                            Width="271"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Space" />
+                        </Border>
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Alt" />
+                        </Border>
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Win" />
+                        </Border>
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Margin="0,0,4,0"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Menu" />
+                        </Border>
+                        <Border
+                            Width="51"
+                            Height="40"
+                            Style="{StaticResource KeyboardKeyStyle}">
+                            <TextBlock
+                                FontSize="12"
+                                Style="{StaticResource KeyLabelStyle}"
+                                Text="Ctrl" />
+                        </Border>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+
+            <!--  右列：独立圆角矩形区域，与左列保持间隔；顶部为语言下拉框，下方为操作提示文本  -->
+            <Border
+                Grid.Column="1"
+                Margin="16,0,0,0"
+                Padding="18,16"
+                Background="#DCEEFF"
+                BorderBrush="#B9D8F5"
+                BorderThickness="1"
+                CornerRadius="16">
+                <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                    <!--  语言选择：后台值为“语言两字码-国家/地区两字码”（如 en-US），前台显示本地化名称  -->
+                    <ComboBox
+                        x:Name="LanguageComboBox"
+                        Margin="0,0,0,14"
+                        HorizontalAlignment="Stretch"
+                        DisplayMemberPath="DisplayName"
+                        FontFamily="Segoe UI, Microsoft YaHei UI"
+                        FontSize="14"
+                        ItemsSource="{Binding Languages}"
+                        SelectedValue="{Binding SelectedLanguageCode, Mode=TwoWay}"
+                        SelectedValuePath="Code"
+                        Style="{StaticResource ModernComboBoxStyle}" />
+
+                    <!--  操作提示：三行合并为单个字符串，由语言包提供，不含加粗等特殊格式  -->
+                    <TextBlock Style="{StaticResource HelpTextStyle}" Text="{Binding HelpText}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

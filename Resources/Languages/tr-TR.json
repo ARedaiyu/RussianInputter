@@ -1,0 +1,23 @@
+{
+  "languageName": "Türkçe (Türkiye)",
+  "windowTitle": "Rusça Giriş",
+  "helpText": "• Büyük harf girmek için Shift'i basılı tutun.\n• CapsLock etkinken büyük harfler sabit girilir.\n• Shift'e tek başına bir kez basmak İngilizce / Rusça arasında geçiş yapar.",
+  "languages": {
+    "en-US": "İngilizce (ABD)",
+    "zh-CN": "Çince (Çin)",
+    "ru-RU": "Rusça (Rusya)",
+    "ja-JP": "Japonca (Japonya)",
+    "ko-KR": "Korece (Güney Kore)",
+    "fr-FR": "Fransızca (Fransa)",
+    "de-DE": "Almanca (Almanya)",
+    "es-ES": "İspanyolca (İspanya)",
+    "it-IT": "İtalyanca (İtalya)",
+    "pt-BR": "Portekizce (Brezilya)",
+    "ar-SA": "Arapça (Suudi Arabistan)",
+    "hi-IN": "Hintçe (Hindistan)",
+    "th-TH": "Tayca (Tayland)",
+    "vi-VN": "Vietnamca (Vietnam)",
+    "tr-TR": "Türkçe (Türkiye)",
+    "pl-PL": "Lehçe (Polonya)"
+  }
+}
