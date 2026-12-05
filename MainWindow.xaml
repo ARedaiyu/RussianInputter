@@ -115,6 +115,38 @@
             <Setter Property="BorderBrush" Value="#E0A93B" />
         </Style>
 
+        <!--  数字键：紫色系常规态（按下色由代码后置统一设置）  -->
+        <Style
+            x:Key="NumberKeyStyle"
+            BasedOn="{StaticResource KeyboardKeyStyle}"
+            TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#F4EEFD" />
+                        <GradientStop Offset="1" Color="#DFD0F9" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#9670DC" />
+        </Style>
+
+        <!--  其他字符键：玫红色系常规态（按下色由代码后置统一设置）  -->
+        <Style
+            x:Key="SymbolKeyStyle"
+            BasedOn="{StaticResource KeyboardKeyStyle}"
+            TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Offset="0" Color="#FDECF3" />
+                        <GradientStop Offset="1" Color="#F8D2E1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush" Value="#DE739B" />
+        </Style>
+
         <!--  按键上的文字  -->
         <Style x:Key="KeyLabelStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI" />
@@ -338,91 +370,91 @@
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemTilde}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD1}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD2}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD3}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD4}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD5}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD6}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD7}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD8}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD9}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource NumberKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyD0}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemMinus}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemPlus}" />
                         </Border>
                         <Border
@@ -525,20 +557,20 @@
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemOpenBrackets}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemCloseBrackets}" />
                         </Border>
                         <Border
                             Width="62"
                             Height="40"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemPipe}" />
                         </Border>
                     </StackPanel>
@@ -625,14 +657,14 @@
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemSemicolon}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemQuotes}" />
                         </Border>
                         <Border
@@ -714,21 +746,21 @@
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemComma}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemPeriod}" />
                         </Border>
                         <Border
                             Width="40"
                             Height="40"
                             Margin="0,0,4,0"
-                            Style="{StaticResource KeyboardKeyStyle}">
+                            Style="{StaticResource SymbolKeyStyle}">
                             <TextBlock Style="{StaticResource KeyLabelStyle}" Text="{Binding KeyOemQuestion}" />
                         </Border>
                         <Border

@@ -35,11 +35,35 @@ namespace RussianInputter
         private static readonly Brush HomePressedBackground = new SolidColorBrush(Color.FromRgb(0xF5, 0xCE, 0x7A));
         private static readonly Brush HomePressedBorderBrush = new SolidColorBrush(Color.FromRgb(0xD9, 0x9A, 0x2B));
 
+        // 数字键紫色系按下色（常规态由 NumberKeyStyle 提供）
+        private static readonly Brush NumberPressedBackground = new SolidColorBrush(Color.FromRgb(0xB7, 0x97, 0xEF));
+        private static readonly Brush NumberPressedBorderBrush = new SolidColorBrush(Color.FromRgb(0x76, 0x49, 0xCC));
+
+        // 其他字符键玫红色系按下色（常规态由 SymbolKeyStyle 提供）
+        private static readonly Brush SymbolPressedBackground = new SolidColorBrush(Color.FromRgb(0xF0, 0x9B, 0xBD));
+        private static readonly Brush SymbolPressedBorderBrush = new SolidColorBrush(Color.FromRgb(0xCC, 0x4E, 0x7E));
+
         /// <summary>WASD 常用移动键。</summary>
         private static readonly HashSet<Key> WasdKeys = [Key.W, Key.A, Key.S, Key.D];
 
         /// <summary>F / J 键盘定位键。</summary>
         private static readonly HashSet<Key> HomeKeys = [Key.F, Key.J];
+
+        /// <summary>10 个数字键（D1 ~ D0）。</summary>
+        private static readonly HashSet<Key> NumberKeys =
+        [
+            Key.D1, Key.D2, Key.D3, Key.D4, Key.D5,
+            Key.D6, Key.D7, Key.D8, Key.D9, Key.D0
+        ];
+
+        /// <summary>11 个其他字符键（OEM 符号键）。</summary>
+        private static readonly HashSet<Key> SymbolKeys =
+        [
+            Key.OemTilde, Key.OemMinus, Key.OemPlus,
+            Key.OemOpenBrackets, Key.OemCloseBrackets, Key.OemPipe,
+            Key.OemSemicolon, Key.OemQuotes,
+            Key.OemComma, Key.OemPeriod, Key.OemQuestion
+        ];
 
         public MainWindow()
         {
@@ -261,6 +285,16 @@ namespace RussianInputter
                 {
                     border.Background = HomePressedBackground;
                     border.BorderBrush = HomePressedBorderBrush;
+                }
+                else if (NumberKeys.Contains(key))
+                {
+                    border.Background = NumberPressedBackground;
+                    border.BorderBrush = NumberPressedBorderBrush;
+                }
+                else if (SymbolKeys.Contains(key))
+                {
+                    border.Background = SymbolPressedBackground;
+                    border.BorderBrush = SymbolPressedBorderBrush;
                 }
                 else
                 {
